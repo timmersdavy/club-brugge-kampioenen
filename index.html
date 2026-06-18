@@ -1,0 +1,3246 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Brugge — Kampioenen 2026!</title>
+  <style>
+    :root {
+      --blue: #003399;
+      --blue-light: #0044cc;
+      --blue-glow: #1155ff;
+      --black: #0a0a0a;
+      --dark: #030d18;
+      --gold: #ffd700;
+      --gold-light: #ffe44d;
+      --white: #ffffff;
+      --gray: #aab0c0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(0,5,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--blue);
+      z-index: 1000;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-crest {
+      width: 54px; height: 54px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(0,85,255,0.7));
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-badge {
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: pulse-badge 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-badge {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(255,215,0,0); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,51,153,0.45) 0%, transparent 70%),
+        linear-gradient(180deg, #0a0a0a 0%, #000508 100%);
+      overflow: hidden;
+      padding-top: 64px;
+    }
+
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 75%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 15% 85%, rgba(255,215,0,0.5) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 85% 85%, rgba(255,215,0,0.5) 0%, transparent 100%);
+    }
+
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(0,51,153,0.3);
+      animation: ring-expand 4s ease-out infinite;
+    }
+
+    .hero-ring:nth-child(2) { width: 300px; height: 300px; animation-delay: 0s; }
+    .hero-ring:nth-child(3) { width: 500px; height: 500px; animation-delay: 1s; }
+    .hero-ring:nth-child(4) { width: 700px; height: 700px; animation-delay: 2s; }
+
+    @keyframes ring-expand {
+      0% { opacity: 0.8; transform: scale(0.8); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 2rem; }
+
+    .hero-year {
+      font-size: 0.85rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--white) 0%, var(--blue-light) 40%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      color: var(--white);
+      box-shadow: 0 4px 24px rgba(0,51,153,0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,68,204,0.8);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--black);
+      box-shadow: 0 4px 24px rgba(255,215,0,0.4);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,215,0,0.6);
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: linear-gradient(90deg, var(--blue), #001f80, var(--blue));
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+
+    .ticker {
+      display: inline-flex;
+      animation: ticker-scroll 30s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 2rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .ticker-sep { color: var(--gold); font-size: 1.2rem; }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 2rem; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-title span { color: var(--gold); }
+
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    .section-header { margin-bottom: 3rem; }
+
+    /* ── STATS BAR ── */
+    .stats-section {
+      background: linear-gradient(135deg, #030d18 0%, #000a1e 100%);
+      border-top: 1px solid rgba(0,51,153,0.4);
+      border-bottom: 1px solid rgba(0,51,153,0.4);
+      padding: 60px 2rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-card {
+      position: relative;
+      padding: 2rem 1rem;
+      border: 1px solid rgba(0,51,153,0.35);
+      border-radius: 16px;
+      background: rgba(0,51,153,0.08);
+      transition: all 0.3s;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+    }
+
+    .stat-card:hover {
+      border-color: var(--blue-light);
+      background: rgba(0,51,153,0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,51,153,0.3);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .stat-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+
+    /* ── TROPHY WALL ── */
+    .trophies-section {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .trophies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .trophy-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(0,51,153,0.15), rgba(0,0,0,0.6));
+      border: 1px solid rgba(0,51,153,0.3);
+      overflow: hidden;
+      transition: all 0.35s;
+      cursor: pointer;
+    }
+
+    .trophy-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255,215,0,0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .trophy-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--gold);
+      box-shadow: 0 20px 60px rgba(0,51,153,0.4), 0 0 30px rgba(255,215,0,0.1);
+    }
+
+    .trophy-card:hover::after { opacity: 1; }
+
+    .trophy-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(0,51,153,0.3), rgba(0,0,30,0.8));
+      border-color: var(--gold);
+      box-shadow: 0 8px 40px rgba(255,215,0,0.15);
+    }
+
+    .trophy-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .trophy-year {
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+
+    .trophy-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .trophy-desc {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .trophy-count {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ── PLAYERS ── */
+    .players-section {
+      background: var(--dark);
+      padding: 80px 2rem;
+    }
+
+    .players-inner { max-width: 1200px; margin: 0 auto; }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .player-card {
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(0,51,153,0.2), rgba(0,0,0,0.7));
+      border: 1px solid rgba(0,51,153,0.25);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .player-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--gold), var(--blue));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .player-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue-light);
+      box-shadow: 0 16px 40px rgba(0,51,153,0.35);
+    }
+
+    .player-card:hover::before { transform: scaleX(1); }
+
+    .player-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 0 20px rgba(0,51,153,0.5);
+      font-weight: 900;
+      color: white;
+      font-size: 1.4rem;
+    }
+
+    .player-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.1);
+      position: absolute;
+      top: 1rem; right: 1rem;
+      line-height: 1;
+    }
+
+    .player-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .player-pos {
+      font-size: 0.75rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    .player-stat {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .player-stat strong { color: var(--white); }
+
+    /* ── JOURNEY ── */
+    .journey-section { max-width: 900px; margin: 0 auto; padding: 80px 2rem; }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blue), var(--gold), var(--blue));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2.5rem 2rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 4px;
+      transform: translateX(-50%);
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(255,215,0,0.7);
+      border: 2px solid var(--black);
+    }
+
+    .timeline-match {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-date {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--blue-light);
+      font-weight: 700;
+    }
+
+    .timeline-tag {
+      font-size: 0.7rem;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .tag-win { background: rgba(0,204,0,0.2); color: #00cc00; border: 1px solid rgba(0,204,0,0.3); }
+    .tag-draw { background: rgba(255,170,0,0.2); color: #ffaa00; border: 1px solid rgba(255,170,0,0.3); }
+
+    .timeline-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .timeline-score { font-size: 1.5rem; font-weight: 900; color: var(--gold); margin-bottom: 0.3rem; }
+    .timeline-text { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── SUPPORTERS ── */
+    .supporters-section {
+      background: linear-gradient(135deg, #000508, #000a1e, #000508);
+      padding: 80px 2rem;
+      text-align: center;
+    }
+
+    .supporters-inner { max-width: 1100px; margin: 0 auto; }
+
+    .chant-box {
+      background: linear-gradient(135deg, rgba(0,51,153,0.3), rgba(0,0,0,0.8));
+      border: 1px solid rgba(0,51,153,0.5);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chant-box::before {
+      content: '"';
+      position: absolute;
+      top: -20px; left: 20px;
+      font-size: 10rem;
+      color: rgba(0,51,153,0.15);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .chant-text {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 900;
+      line-height: 1.5;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chant-text span { color: var(--gold); }
+
+    .crowd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .crowd-member {
+      background: rgba(0,51,153,0.12);
+      border: 1px solid rgba(0,51,153,0.2);
+      border-radius: 12px;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      font-size: 1.8rem;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .crowd-member:hover {
+      background: rgba(0,51,153,0.3);
+      transform: scale(1.1) translateY(-4px);
+      border-color: var(--blue-light);
+    }
+
+    .crowd-member p {
+      font-size: 0.65rem;
+      color: var(--gray);
+      margin-top: 0.4rem;
+      font-weight: 600;
+    }
+
+    /* ── CAMPFIRE / PYRO ── */
+    .pyro-section {
+      padding: 60px 2rem;
+      text-align: center;
+      background: var(--black);
+    }
+
+    .pyro-display {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      font-size: 3rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .pyro-item {
+      animation: pyro-bounce 0.8s ease-in-out infinite;
+    }
+
+    .pyro-item:nth-child(2) { animation-delay: 0.1s; }
+    .pyro-item:nth-child(3) { animation-delay: 0.2s; }
+    .pyro-item:nth-child(4) { animation-delay: 0.3s; }
+    .pyro-item:nth-child(5) { animation-delay: 0.4s; }
+    .pyro-item:nth-child(6) { animation-delay: 0.5s; }
+    .pyro-item:nth-child(7) { animation-delay: 0.4s; }
+    .pyro-item:nth-child(8) { animation-delay: 0.3s; }
+    .pyro-item:nth-child(9) { animation-delay: 0.2s; }
+    .pyro-item:nth-child(10) { animation-delay: 0.1s; }
+
+    @keyframes pyro-bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.15); }
+    }
+
+    /* ── STADIUM ── */
+    .stadium-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 2rem;
+    }
+
+    .stadium-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stadium-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,51,153,0.3);
+      transition: all 0.3s;
+    }
+
+    .stadium-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue-light);
+      box-shadow: 0 20px 50px rgba(0,51,153,0.3);
+    }
+
+    .stadium-img {
+      height: 160px;
+      background: linear-gradient(135deg, var(--blue), #001966);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stadium-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7));
+    }
+
+    .stadium-info {
+      background: rgba(13,13,26,0.95);
+      padding: 1.25rem;
+    }
+
+    .stadium-name { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .stadium-detail { font-size: 0.85rem; color: var(--gray); }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 12px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .gallery-item:hover { transform: scale(1.02); filter: brightness(1.2); }
+    .gallery-item:nth-child(1) { grid-row: span 2; font-size: 5rem; }
+    .gallery-item:nth-child(2) { background: linear-gradient(135deg, #001966, #003399); }
+    .gallery-item:nth-child(3) { background: linear-gradient(135deg, #002244, #001133); }
+    .gallery-item:nth-child(4) { background: linear-gradient(135deg, #001a4d, #002266); }
+    .gallery-item:nth-child(5) { background: linear-gradient(135deg, #000d33, #001166); }
+    .gallery-item:nth-child(1) { background: linear-gradient(135deg, #001166, #0033aa); }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent);
+      padding: 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gray);
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover .gallery-caption { transform: translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050508;
+      border-top: 2px solid rgba(0,51,153,0.4);
+      padding: 60px 2rem 30px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand { }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo-icon {
+      width: 72px; height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(0,85,255,0.5));
+      flex-shrink: 0;
+    }
+
+    .footer-tagline {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(0,51,153,0.2);
+      border: 1px solid rgba(0,51,153,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      background: rgba(0,51,153,0.5);
+      border-color: var(--blue-light);
+      transform: translateY(-2px);
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: float-down 2s ease-in-out infinite;
+    }
+
+    .scroll-arrow {
+      width: 30px; height: 30px;
+      border-right: 2px solid var(--blue-light);
+      border-bottom: 2px solid var(--blue-light);
+      transform: rotate(45deg);
+    }
+
+    @keyframes float-down {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.7; }
+      50% { transform: translateX(-50%) translateY(8px); opacity: 1; }
+    }
+
+    /* ── GLOW TEXT ── */
+    .glow {
+      text-shadow: 0 0 20px rgba(0,51,153,0.8), 0 0 40px rgba(0,51,153,0.4);
+    }
+
+    .glow-gold {
+      text-shadow: 0 0 20px rgba(255,215,0,0.8), 0 0 40px rgba(255,215,0,0.4);
+    }
+
+    /* ── CLICKABLE TILES ── */
+    a.stat-card, a.trophy-card, a.player-card,
+    a.stadium-card, a.crowd-member {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    a.gallery-item {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .stat-card, .trophy-card, .player-card,
+    .stadium-card, .crowd-member {
+      cursor: pointer;
+    }
+
+    /* subtle arrow hint on hover */
+    .stat-card::after, .player-card::after, .stadium-card::after {
+      content: '→';
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.9rem;
+      font-size: 0.75rem;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .stat-card:hover::after, .player-card:hover::after, .stadium-card:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── KAMPIOENEN POPUP ── */
+    .kamp-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .kamp-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .kamp-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(6px);
+    }
+
+    .kamp-box {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(160deg, #010820 0%, #001155 45%, #000a30 100%);
+      border: 2px solid var(--gold);
+      border-radius: 28px;
+      padding: 3rem 2.5rem 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow:
+        0 0 60px rgba(0,51,153,0.6),
+        0 0 120px rgba(255,215,0,0.15),
+        inset 0 0 60px rgba(0,51,153,0.1);
+      transform: scale(0.7) translateY(40px);
+      transition: transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+      overflow: hidden;
+    }
+
+    .kamp-modal.active .kamp-box {
+      transform: scale(1) translateY(0);
+    }
+
+    /* shimmer stripe */
+    .kamp-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -60%;
+      width: 60%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,215,0,0.07), transparent);
+      transform: rotate(20deg);
+      animation: kamp-shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes kamp-shimmer {
+      0%   { left: -60%; }
+      100% { left: 120%; }
+    }
+
+    .kamp-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--gray);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      z-index: 2;
+    }
+
+    .kamp-close:hover {
+      background: rgba(255,0,0,0.2);
+      border-color: rgba(255,80,80,0.4);
+      color: #ff8080;
+    }
+
+    .kamp-trophy-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .kamp-trophy {
+      font-size: 5.5rem;
+      display: block;
+      animation: kamp-trophy-bounce 0.9s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px rgba(255,215,0,0.7));
+    }
+
+    @keyframes kamp-trophy-bounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+      50%       { transform: translateY(-14px) rotate(4deg) scale(1.08); }
+    }
+
+    .kamp-stars-top {
+      font-size: 1.1rem;
+      letter-spacing: 12px;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      animation: kamp-stars-pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes kamp-stars-pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.5; }
+    }
+
+    .kamp-club {
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff 0%, #88aaff 50%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.1rem;
+    }
+
+    .kamp-kampioen {
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      line-height: 1.05;
+      animation: kamp-glow-pulse 1.8s ease-in-out infinite;
+      margin-bottom: 1.2rem;
+    }
+
+    @keyframes kamp-glow-pulse {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(255,215,0,0.6)); }
+      50%       { filter: drop-shadow(0 0 28px rgba(255,215,0,1)); }
+    }
+
+    .kamp-slogan {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 1.8rem;
+    }
+
+    .kamp-slogan span { color: var(--gold); }
+
+    .kamp-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 1.5rem;
+    }
+
+    .kamp-emojis {
+      font-size: 1.8rem;
+      letter-spacing: 8px;
+      margin-bottom: 1.8rem;
+      animation: kamp-emoji-dance 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes kamp-emoji-dance {
+      from { transform: scale(1); }
+      to   { transform: scale(1.08); }
+    }
+
+    .kamp-year-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border: 1px solid rgba(255,215,0,0.4);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      padding: 6px 20px;
+      border-radius: 30px;
+      text-transform: uppercase;
+    }
+
+    /* make title clickable */
+    .hero-title {
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .hero-title:hover {
+      filter: drop-shadow(0 0 20px rgba(255,215,0,0.8));
+    }
+
+    /* floating particles inside modal */
+    .kamp-particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: kamp-float-up linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes kamp-float-up {
+      0%   { transform: translateY(100%) scale(0); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-200%) scale(1.5); opacity: 0; }
+    }
+
+    /* ── CLUB CREST ── */
+    .hero-crest-wrap {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-crest-svg {
+      filter:
+        drop-shadow(0 0 24px rgba(0,51,153,0.9))
+        drop-shadow(0 0 60px rgba(255,215,0,0.18));
+      animation: float-crest 3s ease-in-out infinite;
+    }
+
+    @keyframes float-crest {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .trophy-card.featured { grid-column: span 1; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gallery-item:nth-child(1) { grid-row: span 1; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+
+    /* ── INTERVIEWS ── */
+    .interviews-section { max-width: 1200px; margin: 0 auto; padding: 80px 2rem; }
+
+    .interviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .interview-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(0,51,153,0.3);
+      background: linear-gradient(180deg, rgba(0,51,153,0.12), rgba(0,0,0,0.75));
+      transition: all 0.35s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .interview-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--gold);
+      box-shadow: 0 20px 60px rgba(0,51,153,0.4), 0 0 24px rgba(255,215,0,0.08);
+    }
+
+    .interview-card.int-featured { grid-column: span 2; }
+
+    .interview-thumb {
+      height: 200px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      overflow: hidden;
+      background: linear-gradient(135deg, #001166, #002277);
+    }
+
+    .interview-card.int-featured .interview-thumb { height: 280px; font-size: 6rem; }
+
+    .interview-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6));
+    }
+
+    .play-btn {
+      position: absolute;
+      z-index: 2;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 3px solid rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: all 0.3s;
+      backdrop-filter: blur(4px);
+    }
+
+    .interview-card:hover .play-btn {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+      transform: scale(1.15);
+    }
+
+    .int-type-tag {
+      position: absolute;
+      z-index: 2;
+      bottom: 0.75rem; left: 0.75rem;
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--blue);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .interview-info { padding: 1.25rem 1.5rem 1.5rem; }
+
+    .interview-tag {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .interview-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .interview-card.int-featured .interview-title { font-size: 1.35rem; }
+
+    .interview-quote {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+
+    .interview-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+
+    /* ── LIVE STREAM ── */
+    .livestream-outer {
+      background: linear-gradient(135deg, #030d18 0%, #000a1e 100%);
+      border-top: 1px solid rgba(0,51,153,0.4);
+      border-bottom: 1px solid rgba(0,51,153,0.4);
+      padding: 80px 2rem;
+    }
+
+    .livestream-inner { max-width: 1200px; margin: 0 auto; }
+
+    .livestream-layout {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .stream-player {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(0,51,153,0.5);
+      box-shadow: 0 0 50px rgba(0,51,153,0.25);
+    }
+
+    .stream-screen {
+      height: 380px;
+      background: linear-gradient(135deg, #000516, #001a5c 50%, #000516);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      gap: 1rem;
+    }
+
+    .stream-screen-icon {
+      font-size: 5rem;
+      filter: drop-shadow(0 0 24px rgba(0,51,153,0.9));
+      animation: float-crest 3s ease-in-out infinite;
+    }
+
+    .stream-screen-text {
+      font-size: 0.9rem;
+      color: var(--gray);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .live-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: #cc0000;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      animation: live-badge-pulse 1.2s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: white;
+      animation: live-dot-blink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes live-badge-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(204,0,0,0.6); }
+      50% { box-shadow: 0 0 0 7px rgba(204,0,0,0); }
+    }
+
+    @keyframes live-dot-blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.6); }
+    }
+
+    .stream-viewers {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stream-progress {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .stream-progress-bar {
+      height: 100%;
+      width: 38%;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      border-radius: 0 2px 2px 0;
+      animation: stream-progress-anim 90s linear forwards;
+    }
+
+    @keyframes stream-progress-anim {
+      from { width: 38%; }
+      to   { width: 97%; }
+    }
+
+    .stream-info-bar {
+      background: rgba(0,0,20,0.98);
+      padding: 1.25rem 1.5rem;
+      border-top: 2px solid var(--blue);
+    }
+
+    .stream-title-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .stream-subtitle-text {
+      font-size: 0.82rem;
+      color: var(--gray);
+      margin-bottom: 0.85rem;
+    }
+
+    .stream-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stream-ctrl-btn {
+      background: rgba(0,51,153,0.2);
+      border: 1px solid rgba(0,51,153,0.4);
+      border-radius: 8px;
+      color: white;
+      padding: 7px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stream-ctrl-btn:hover {
+      background: rgba(0,51,153,0.5);
+      border-color: var(--blue-light);
+      transform: translateY(-1px);
+    }
+
+    .stream-ctrl-btn.btn-notify {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    .stream-ctrl-btn.btn-notify:hover {
+      box-shadow: 0 4px 20px rgba(255,215,0,0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Schedule sidebar */
+    .stream-schedule { display: flex; flex-direction: column; gap: 1rem; }
+
+    .schedule-header {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .schedule-item {
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid rgba(0,51,153,0.25);
+      background: rgba(0,51,153,0.07);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .schedule-item:hover {
+      border-color: var(--blue-light);
+      background: rgba(0,51,153,0.15);
+      transform: translateX(4px);
+    }
+
+    .schedule-item.is-live {
+      border-color: rgba(200,0,0,0.4);
+      background: rgba(200,0,0,0.06);
+    }
+
+    .schedule-item.is-live:hover { border-color: rgba(200,0,0,0.6); }
+
+    .sched-badge {
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
+
+    .sched-badge.is-live-tag { background: rgba(200,0,0,0.25); color: #ff4444; }
+    .sched-badge.is-upcoming-tag { background: rgba(0,51,153,0.25); color: var(--blue-light); }
+
+    .schedule-time {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .schedule-title { font-size: 0.88rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .schedule-desc  { font-size: 0.76rem; color: var(--gray); }
+
+    /* ── KAMPIOENEN INHOUD ── */
+    .kampioenen-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 2rem;
+    }
+
+    .milestone-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      margin-bottom: 5rem;
+      padding: 3rem;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(0,51,153,0.25), rgba(0,0,30,0.8));
+      border: 1px solid rgba(255,215,0,0.35);
+      box-shadow: 0 0 60px rgba(0,51,153,0.2), inset 0 0 60px rgba(255,215,0,0.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .milestone-wrap::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -10%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,215,0,0.07), transparent 70%);
+      pointer-events: none;
+    }
+
+    .milestone-number {
+      font-size: clamp(6rem, 14vw, 11rem);
+      font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(255,215,0,0.5));
+    }
+
+    .milestone-divider {
+      width: 3px;
+      height: 120px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      flex-shrink: 0;
+    }
+
+    .milestone-text { flex: 1; }
+
+    .milestone-label {
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .milestone-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .milestone-desc {
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .milestone-years {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .year-chip {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(0,51,153,0.25);
+      border: 1px solid rgba(0,51,153,0.4);
+      color: var(--gray);
+      letter-spacing: 0.5px;
+    }
+
+    .year-chip.current {
+      background: rgba(255,215,0,0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Season blocks grid */
+    .season-blocks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .season-block {
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(0,51,153,0.28);
+      background: linear-gradient(180deg, rgba(0,51,153,0.1), rgba(0,0,0,0.7));
+      transition: all 0.3s;
+    }
+
+    .season-block:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,215,0,0.4);
+      box-shadow: 0 16px 50px rgba(0,51,153,0.3);
+    }
+
+    .season-block-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .season-block-label {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .season-block-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .season-block-text {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .season-block-text strong { color: var(--white); }
+
+    /* Road to title strip */
+    .road-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,51,153,0.3);
+    }
+
+    .road-step {
+      padding: 1.5rem 1.25rem;
+      background: rgba(0,51,153,0.07);
+      border-right: 1px solid rgba(0,51,153,0.2);
+      position: relative;
+      transition: background 0.25s;
+    }
+
+    .road-step:last-child { border-right: none; }
+
+    .road-step:hover { background: rgba(0,51,153,0.18); }
+
+    .road-step.road-final {
+      background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(0,51,153,0.2));
+      border-color: rgba(255,215,0,0.3);
+    }
+
+    .road-step-num {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: var(--blue-light);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .road-step-icon { font-size: 1.6rem; margin-bottom: 0.4rem; display: block; }
+
+    .road-step-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+
+    .road-step-detail {
+      font-size: 0.75rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .road-step-score {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-top: 0.4rem;
+    }
+
+    @media (max-width: 900px) {
+      .milestone-wrap { flex-direction: column; text-align: center; gap: 1.5rem; }
+      .milestone-divider { width: 80px; height: 3px; }
+      .season-blocks { grid-template-columns: 1fr; }
+      .road-strip { grid-template-columns: 1fr 1fr; }
+      .road-step { border-right: none; border-bottom: 1px solid rgba(0,51,153,0.2); }
+    }
+
+    @media (max-width: 480px) {
+      .road-strip { grid-template-columns: 1fr; }
+    }
+
+    /* ── KRANTENARTIKELS ── */
+    .news-section { max-width: 1200px; margin: 0 auto; padding: 80px 2rem; }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .news-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(0,51,153,0.28);
+      background: linear-gradient(180deg, rgba(0,51,153,0.09), rgba(0,0,0,0.75));
+      transition: all 0.32s;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px) scale(1.005);
+      border-color: rgba(255,215,0,0.5);
+      box-shadow: 0 16px 50px rgba(0,51,153,0.35), 0 0 20px rgba(255,215,0,0.06);
+    }
+
+    .news-card.news-featured { grid-column: span 2; flex-direction: row; }
+
+    .news-source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid rgba(0,51,153,0.2);
+      background: rgba(0,0,20,0.6);
+    }
+
+    .news-paper {
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .news-date {
+      font-size: 0.7rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .news-body { padding: 1.4rem 1.5rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
+
+    .news-category {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .news-headline {
+      font-size: 1.1rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 0.65rem;
+    }
+
+    .news-card.news-featured .news-headline { font-size: 1.4rem; }
+
+    .news-snippet {
+      font-size: 0.86rem;
+      color: var(--gray);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .news-read-more {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .news-card:hover .news-read-more { gap: 10px; }
+
+    .news-img-placeholder {
+      min-width: 220px;
+      background: linear-gradient(135deg, #001166, #002277);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .news-img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(0,0,0,0.5));
+    }
+
+    @media (max-width: 900px) {
+      .livestream-layout { grid-template-columns: 1fr; }
+      .news-card.news-featured { grid-column: span 1; flex-direction: column; }
+      .news-img-placeholder { min-width: unset; height: 160px; }
+    }
+
+    @media (max-width: 768px) {
+      .interview-card.int-featured { grid-column: span 1; }
+      .interview-card.int-featured .interview-thumb { height: 200px; font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="../desktop/logo.png" class="nav-crest" alt="Club Brugge">
+    Club Brugge KV
+  </a>
+  <ul class="nav-links">
+    <li><a href="#trofeeën">Trofeeën</a></li>
+    <li><a href="#spelers">Spelers</a></li>
+    <li><a href="#seizoen">Seizoen</a></li>
+    <li><a href="#supporters">Supporters</a></li>
+    <li><a href="#interviews">Interviews</a></li>
+    <li><a href="#nieuws">Nieuws</a></li>
+    <li><a href="#livestream">Live</a></li>
+  </ul>
+  <div class="nav-badge">🏆 Kampioenen!</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-content">
+    <div class="hero-crest-wrap">
+      <img src="../desktop/logo.png" class="hero-crest-svg" width="240" alt="Club Brugge">
+    </div>
+    <p class="hero-year">Jupiler Pro League · 2025–2026</p>
+    <h1 class="hero-title glow" id="open-kamp-modal" title="Klik om te vieren!">KAMPIOENEN</h1>
+    <h2 class="hero-subtitle glow-gold">Club Brugge KV 🏆</h2>
+    <p class="hero-desc">
+      Blauw-Zwart regeert opnieuw over het Belgische voetbal. Met hart, passie en klasse
+      veroverde Club Brugge de meest begeerde titel in de Jupiler Pro League.
+      Dit is ons moment — dit is onze stad!
+    </p>
+    <div class="hero-buttons">
+      <a href="#trofeeën" class="btn btn-primary">🏆 Bekijk Trofeeën</a>
+      <a href="#supporters" class="btn btn-gold">🎉 Vier Mee!</a>
+      <a href="https://www.instagram.com/reel/DYnUmWgAKko/" class="btn btn-primary" target="_blank" rel="noopener">🎬 Hoogtepunten</a>
+      <a href="https://www.youtube.com/shorts/M3vAcEZzhPc" class="btn btn-gold" target="_blank" rel="noopener">▶ YouTube Hoogtepunten</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    Scroll
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">🏆 Club Brugge Kampioen 2026 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">⚽ Brugge Regeert <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">🔵⚫ Blauw-Zwart Forever <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">🎉 Jan Breydel Explodeert <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">🥇 20ste Landstitel <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">👑 Trots van Brugge <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">🏟️ Jan Breydel · Thuis van Kampioenen <span class="ticker-sep">★</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">🏆 Club Brugge Kampioen 2026 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">⚽ Brugge Regeert <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">🔵⚫ Blauw-Zwart Forever <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">🎉 Jan Breydel Explodeert <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">🥇 20ste Landstitel <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">👑 Trots van Brugge <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">🏟️ Jan Breydel · Thuis van Kampioenen <span class="ticker-sep">★</span></span>
+  </div>
+</div>
+
+<!-- KAMPIOENEN INHOUD -->
+<section id="kampioenen-inhoud">
+  <div class="kampioenen-section">
+
+    <!-- Mijlpaal: 20ste landstitel -->
+    <div class="milestone-wrap">
+      <div class="milestone-number">20</div>
+      <div class="milestone-divider"></div>
+      <div class="milestone-text">
+        <p class="milestone-label">Historische Mijlpaal · Jupiler Pro League</p>
+        <h2 class="milestone-title">De 20ste Landstitel<br>van Club Brugge</h2>
+        <p class="milestone-desc">
+          Op 22 mei 2026 schreef Club Brugge geschiedenis. Met de 20ste landstitel in de clubgeschiedenis bevestigt Blauw-Zwart zich als de absolute recordkampioen van België. Van 1920 tot 2026 — meer dan een eeuw kampioenengeest.
+        </p>
+        <div class="milestone-years">
+          <span class="year-chip">1920</span>
+          <span class="year-chip">1973</span>
+          <span class="year-chip">1976</span>
+          <span class="year-chip">1977</span>
+          <span class="year-chip">1978</span>
+          <span class="year-chip">1980</span>
+          <span class="year-chip">1988</span>
+          <span class="year-chip">1990</span>
+          <span class="year-chip">1992</span>
+          <span class="year-chip">1996</span>
+          <span class="year-chip">1998</span>
+          <span class="year-chip">2003</span>
+          <span class="year-chip">2005</span>
+          <span class="year-chip">2016</span>
+          <span class="year-chip">2018</span>
+          <span class="year-chip">2019</span>
+          <span class="year-chip">2020</span>
+          <span class="year-chip">2021</span>
+          <span class="year-chip">2022</span>
+          <span class="year-chip current">2026 🏆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seizoen 2025–2026 -->
+    <div class="section-header">
+      <p class="section-label">Terugblik</p>
+      <h2 class="section-title">Seizoen <span>2025–2026</span></h2>
+      <p class="section-subtitle">Een seizoen dat van het begin tot het einde dominantie, klasse en kampioenenmentaliteit uitstraalde.</p>
+    </div>
+
+    <div class="season-blocks">
+      <div class="season-block">
+        <span class="season-block-icon">🚀</span>
+        <p class="season-block-label">Augustus 2025</p>
+        <h3 class="season-block-title">Een Vliegende Start</h3>
+        <p class="season-block-text">
+          Club Brugge opende het seizoen met een indrukwekkende reeks van <strong>8 overwinningen op rij</strong>. Onder leiding van Ivan Leko speelde het team direct aantrekkelijk, snel en doeltreffend voetbal. De boodschap was duidelijk: dit team wil kampioen worden.
+        </p>
+      </div>
+
+      <div class="season-block">
+        <span class="season-block-icon">🌍</span>
+        <p class="season-block-label">Oktober – December 2025</p>
+        <h3 class="season-block-title">Europa Veroverd</h3>
+        <p class="season-block-text">
+          Naast het dominante binnenlandse optreden schitterde Club Brugge in de <strong>Champions League</strong>. De uitzege in Dortmund (0–2), de historische avonden in Jan Breydel en de bevestiging op het hoogste Europese niveau maakten van dit seizoen iets heel bijzonders.
+        </p>
+      </div>
+
+      <div class="season-block">
+        <span class="season-block-icon">👑</span>
+        <p class="season-block-label">Januari – Mei 2026</p>
+        <h3 class="season-block-title">Naar de Finish</h3>
+        <p class="season-block-text">
+          In de tweede helft van het seizoen liet Club Brugge geen ruimte voor twijfel. Met <strong>28 overwinningen</strong>, een voorsprong van 12 punten en ongeziene wilskracht — ook na moeilijke momenten — werd de 20ste titel met verdiende klasse binnengehaald.
+        </p>
+      </div>
+    </div>
+
+    <!-- Weg naar de Titel -->
+    <div class="section-header" style="margin-top: 3rem;">
+      <p class="section-label">Vijf Bepalende Momenten</p>
+      <h2 class="section-title">De Weg naar de <span>Titel</span></h2>
+    </div>
+
+    <div class="road-strip">
+      <div class="road-step">
+        <span class="road-step-icon">⚡</span>
+        <p class="road-step-num">Stap 1 · Aug 2025</p>
+        <div class="road-step-title">Seizoensstart vs Anderlecht</div>
+        <div class="road-step-score">3–1</div>
+        <div class="road-step-detail">Direct een statement: Brugge toont de rest wie baas is in België.</div>
+      </div>
+
+      <div class="road-step">
+        <span class="road-step-icon">🌍</span>
+        <p class="road-step-num">Stap 2 · Okt 2025</p>
+        <div class="road-step-title">Dortmund uit — Champions League</div>
+        <div class="road-step-score">0–2</div>
+        <div class="road-step-detail">Een historische uitzege in het Signal Iduna Park — heel Europa kijkt op.</div>
+      </div>
+
+      <div class="road-step">
+        <span class="road-step-icon">💥</span>
+        <p class="road-step-num">Stap 3 · Dec 2025</p>
+        <div class="road-step-title">Vernietiging van Gent</div>
+        <div class="road-step-score">4–0</div>
+        <div class="road-step-detail">Nilsson scoort een hattrick. Brugge staat stevig aan de leiding.</div>
+      </div>
+
+      <div class="road-step">
+        <span class="road-step-icon">💪</span>
+        <p class="road-step-num">Stap 4 · Feb 2026</p>
+        <div class="road-step-title">Mentaal sterk op Antwerp</div>
+        <div class="road-step-score">1–1</div>
+        <div class="road-step-detail">Mechele kopt raak in de slotminuut. Kampioenenmentaliteit.</div>
+      </div>
+
+      <div class="road-step road-final">
+        <span class="road-step-icon">🏆</span>
+        <p class="road-step-num">Stap 5 · Mei 2026</p>
+        <div class="road-step-title">Kampioensmatch vs Union SG</div>
+        <div class="road-step-score">3–0</div>
+        <div class="road-step-detail">Jan Breydel ontploft. De 20ste landstitel is een feit — voor eeuwig.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <a class="stat-card" href="#trofeeën" title="Bekijk trofeeënmuur">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-number">20</div>
+      <div class="stat-label">Landstitels</div>
+    </a>
+    <a class="stat-card" href="#spelers" title="Bekijk het kampioenselftal">
+      <div class="stat-icon">⚽</div>
+      <div class="stat-number">87</div>
+      <div class="stat-label">Doelpunten</div>
+    </a>
+    <a class="stat-card" href="#seizoen" title="Bekijk sleutelmomenten">
+      <div class="stat-icon">🛡️</div>
+      <div class="stat-number">28</div>
+      <div class="stat-label">Overwinningen</div>
+    </a>
+    <a class="stat-card" href="#seizoen" title="Bekijk het seizoensverloop">
+      <div class="stat-icon">📅</div>
+      <div class="stat-number">34</div>
+      <div class="stat-label">Speeldagen</div>
+    </a>
+    <a class="stat-card" href="#supporters" title="Bekijk onze supporters">
+      <div class="stat-icon">👥</div>
+      <div class="stat-number">29.042</div>
+      <div class="stat-label">Gem. Toeschouwers</div>
+    </a>
+    <a class="stat-card" href="#seizoen" title="Hoe de titel werd veroverd">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-number">+12</div>
+      <div class="stat-label">Puntenvoorsprong</div>
+    </a>
+  </div>
+</div>
+
+<!-- TROFEEËN -->
+<section id="trofeeën">
+  <div class="trophies-section">
+    <div class="section-header">
+      <p class="section-label">Erelijst</p>
+      <h2 class="section-title">Onze <span>Trofeeën</span></h2>
+      <p class="section-subtitle">Een indrukwekkende palmares opgebouwd door generaties van kampioenen in het zwart en blauw.</p>
+    </div>
+
+    <div class="trophies-grid">
+      <a class="trophy-card featured" href="#seizoen" title="Bekijk de weg naar de titel">
+        <span class="trophy-icon">🏆</span>
+        <div class="trophy-count">×20</div>
+        <p class="trophy-year">Meest recente · 2026</p>
+        <h3 class="trophy-name">Jupiler Pro League</h3>
+        <p class="trophy-desc">De meest begeerde titel in het Belgische voetbal. Club Brugge kroont zich opnieuw tot kampioen van België, de 20ste landstitel in de rijke geschiedenis van de club. Een magistraal seizoen van begin tot einde.</p>
+      </a>
+
+      <a class="trophy-card" href="#spelers" title="Bekijk de helden die dit wonnen">
+        <span class="trophy-icon">🥇</span>
+        <div class="trophy-count">×12</div>
+        <p class="trophy-year">Beker van België</p>
+        <h3 class="trophy-name">Beker van België</h3>
+        <p class="trophy-desc">12 Bekerwinsten, symbool van doorzettingsvermogen en klasse.</p>
+      </a>
+
+      <a class="trophy-card" href="#spelers" title="Bekijk het kampioenselftal">
+        <span class="trophy-icon">⚽</span>
+        <div class="trophy-count">×8</div>
+        <p class="trophy-year">Supercup</p>
+        <h3 class="trophy-name">Supercup België</h3>
+        <p class="trophy-desc">Regelmatige supercampionwinnaars, dominant in het nationale voetbal.</p>
+      </a>
+
+      <a class="trophy-card" href="#seizoen" title="Europese hoogtepunten">
+        <span class="trophy-icon">🌍</span>
+        <p class="trophy-year">Champions League</p>
+        <h3 class="trophy-name">Europa's Podium</h3>
+        <p class="trophy-desc">Club Brugge bewees zijn kwaliteiten op het hoogste Europese niveau jaar na jaar.</p>
+      </a>
+
+      <a class="trophy-card" href="#seizoen" title="Historische Europese avonden">
+        <span class="trophy-icon">🌟</span>
+        <p class="trophy-year">Historisch</p>
+        <h3 class="trophy-name">UEFA Kwartfinale</h3>
+        <p class="trophy-desc">Historisch sterk optreden in de UEFA Cup — Club Brugge op de Europese kaart.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYERS -->
+<section id="spelers" class="players-section">
+  <div class="players-inner">
+    <div class="section-header">
+      <p class="section-label">Kampioenselftal</p>
+      <h2 class="section-title">Onze <span>Helden</span></h2>
+      <p class="section-subtitle">De volledige selectie die dit seizoen het verschil maakte — van keeper tot spits, van kapitein tot de jongste belofte.</p>
+    </div>
+
+    <div class="players-grid">
+      <a class="player-card" href="#seizoen" title="14 clean sheets dit seizoen">
+        <div class="player-number">1</div>
+        <div class="player-avatar">SM</div>
+        <div class="player-name">Simon Mignolet</div>
+        <div class="player-pos">Doelman</div>
+        <div class="player-stat"><strong>14</strong> clean sheets</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Reservekeeper">
+        <div class="player-number">16</div>
+        <div class="player-avatar">NJ</div>
+        <div class="player-name">Nordin Jackers</div>
+        <div class="player-pos">Doelman</div>
+        <div class="player-stat">Back-up nr. 1</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Jonge belofte tussen de palen">
+        <div class="player-number">30</div>
+        <div class="player-avatar">DV</div>
+        <div class="player-name">Dani Van Den Heuvel</div>
+        <div class="player-pos">Doelman</div>
+        <div class="player-stat">Grote belofte</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Rotsblok achterin">
+        <div class="player-number">4</div>
+        <div class="player-avatar">BR</div>
+        <div class="player-name">Brandon Mechele</div>
+        <div class="player-pos">Verdediger</div>
+        <div class="player-stat">Kapitein & Leider</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Solide in de verdediging">
+        <div class="player-number">5</div>
+        <div class="player-avatar">AD</div>
+        <div class="player-name">Axl De Corte</div>
+        <div class="player-pos">Verdediger</div>
+        <div class="player-stat">Stabiel & sterk</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Centrale verdediger">
+        <div class="player-number">3</div>
+        <div class="player-avatar">JO</div>
+        <div class="player-name">Joel Ordonez</div>
+        <div class="player-pos">Verdediger</div>
+        <div class="player-stat">Geweldig seizoen</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Jonge verdediger">
+        <div class="player-number">33</div>
+        <div class="player-avatar">JR</div>
+        <div class="player-name">Jorne Spileers</div>
+        <div class="player-pos">Verdediger</div>
+        <div class="player-stat">Grote belofte</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Rechtsback met aanvallende kracht">
+        <div class="player-number">2</div>
+        <div class="player-avatar">HS</div>
+        <div class="player-name">Hugo Siquet</div>
+        <div class="player-pos">Rechtsback</div>
+        <div class="player-stat"><strong>5</strong> assists</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Gevaarlijke linksback">
+        <div class="player-number">22</div>
+        <div class="player-avatar">BJ</div>
+        <div class="player-name">Bjorn Meijer</div>
+        <div class="player-pos">Linksback</div>
+        <div class="player-stat"><strong>6</strong> assists</div>
+      </a>
+      <a class="player-card" href="#trofeeën" title="De architect van het kampioenschap" style="border-color: rgba(255,215,0,0.4);">
+        <div class="player-number">—</div>
+        <div class="player-avatar" style="background: linear-gradient(135deg, #8B0000, #cc2200);">IL</div>
+        <div class="player-name">Ivan Leko</div>
+        <div class="player-pos" style="color:#ff6644;">Hoofdtrainer</div>
+        <div class="player-stat">Architect van de titel</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Motor van het middenveld">
+        <div class="player-number">6</div>
+        <div class="player-avatar">RO</div>
+        <div class="player-name">Raphael Onyedika</div>
+        <div class="player-pos">Middenvelder</div>
+        <div class="player-stat">Onvermoeibaar</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Kracht en klasse op het middenveld">
+        <div class="player-number">8</div>
+        <div class="player-avatar">HV</div>
+        <div class="player-name">Hans Vanaken</div>
+        <div class="player-pos">Middenvelder</div>
+        <div class="player-stat"><strong>11</strong> doelpunten</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Scandinavische kracht">
+        <div class="player-number">14</div>
+        <div class="player-avatar">HU</div>
+        <div class="player-name">Hugo Vetlesen</div>
+        <div class="player-pos">Middenvelder</div>
+        <div class="player-stat">Box-to-box</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Creatief en flair">
+        <div class="player-number">18</div>
+        <div class="player-avatar">JQ</div>
+        <div class="player-name">Joaquin Seys</div>
+        <div class="player-pos">Middenvelder</div>
+        <div class="player-stat">Elegante stijl</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Technisch sterk">
+        <div class="player-number">17</div>
+        <div class="player-avatar">FL</div>
+        <div class="player-name">Félix Lemaréchal</div>
+        <div class="player-pos">Middenvelder</div>
+        <div class="player-stat">Frans talent</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Dynamische middenvelder">
+        <div class="player-number">24</div>
+        <div class="player-avatar">LA</div>
+        <div class="player-name">Lynnt Audoor</div>
+        <div class="player-pos">Middenvelder</div>
+        <div class="player-stat">Veelzijdig profiel</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Verrassend seizoen">
+        <div class="player-number">25</div>
+        <div class="player-avatar">MD</div>
+        <div class="player-name">Mamadou Diakhon</div>
+        <div class="player-pos">Middenvelder</div>
+        <div class="player-stat">Sterke loopacties</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Serviër met klasse">
+        <div class="player-number">20</div>
+        <div class="player-avatar">AS</div>
+        <div class="player-name">Alexander Stankovic</div>
+        <div class="player-pos">Middenvelder</div>
+        <div class="player-stat">Technisch & slim</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Vlugge winger">
+        <div class="player-number">19</div>
+        <div class="player-avatar">KS</div>
+        <div class="player-name">Kyriani Sabbe</div>
+        <div class="player-pos">Aanvaller</div>
+        <div class="player-stat">Snelste van het team</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Belgisch talent">
+        <div class="player-number">28</div>
+        <div class="player-avatar">CS</div>
+        <div class="player-name">Cissé Sandra</div>
+        <div class="player-pos">Aanvaller</div>
+        <div class="player-stat">Explosieve start</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Jonge Bruggeling">
+        <div class="player-number">29</div>
+        <div class="player-avatar">RV</div>
+        <div class="player-name">Romeo Vermant</div>
+        <div class="player-pos">Aanvaller</div>
+        <div class="player-stat">Academie-product</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Zuid-Afrikaans talent">
+        <div class="player-number">27</div>
+        <div class="player-avatar">SC</div>
+        <div class="player-name">Shandre Campbell</div>
+        <div class="player-pos">Aanvaller</div>
+        <div class="player-stat">Razendsnelle winger</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Portugees aanvallend talent">
+        <div class="player-number">11</div>
+        <div class="player-avatar">CF</div>
+        <div class="player-name">Carlos Forbes</div>
+        <div class="player-pos">Aanvaller</div>
+        <div class="player-stat">Dribbelkoning</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Doelpunt vs Dortmund!">
+        <div class="player-number">10</div>
+        <div class="player-avatar">CT</div>
+        <div class="player-name">Christos Tzolis</div>
+        <div class="player-pos">Aanvaller</div>
+        <div class="player-stat"><strong>18</strong> doelpunten</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Italiaans aanvallend talent">
+        <div class="player-number">21</div>
+        <div class="player-avatar">NT</div>
+        <div class="player-name">Nicolò Tresoldi</div>
+        <div class="player-pos">Spits</div>
+        <div class="player-stat">Gevaarlijke diepganger</div>
+      </a>
+      <a class="player-card" href="#seizoen" title="Hattrick vs Gent!">
+        <div class="player-number">9</div>
+        <div class="player-avatar">GN</div>
+        <div class="player-name">Gustaf Nilsson</div>
+        <div class="player-pos">Spits</div>
+        <div class="player-stat"><strong>15</strong> doelpunten</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY / SEIZOEN -->
+<section id="seizoen">
+  <div class="journey-section">
+    <div class="section-header">
+      <p class="section-label">De Weg naar de Titel</p>
+      <h2 class="section-title">Sleutel<span>momenten</span></h2>
+      <p class="section-subtitle">De bepalende wedstrijden die dit kampioenseizoen definieerden.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-match">
+          <span class="timeline-date">Augustus 2025</span>
+          <span class="timeline-tag tag-win">Overwinning</span>
+        </div>
+        <div class="timeline-title">Club Brugge vs. Anderlecht</div>
+        <div class="timeline-score">3–1</div>
+        <p class="timeline-text">Een krachtig statement bij de seizoensstart. Vanaken en Tzolis domineren het middenveld, een vroege boodschap aan de concurrentie.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-match">
+          <span class="timeline-date">Oktober 2025</span>
+          <span class="timeline-tag tag-win">Champions League</span>
+        </div>
+        <div class="timeline-title">Borussia Dortmund vs. Club Brugge</div>
+        <div class="timeline-score">0–2</div>
+        <p class="timeline-text">Een historische Europese nacht. Club Brugge verraste heel Europa met een prachtige uitzege in het Signal Iduna Park.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-match">
+          <span class="timeline-date">December 2025</span>
+          <span class="timeline-tag tag-win">Overwinning</span>
+        </div>
+        <div class="timeline-title">Club Brugge vs. Gent</div>
+        <div class="timeline-score">4–0</div>
+        <p class="timeline-text">Een absolute drumlanding. Nilsson scoort een hattrick, Blauw-Zwart staat stevig aan de leiding van het klassement.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-match">
+          <span class="timeline-date">Februari 2026</span>
+          <span class="timeline-tag tag-draw">Gelijkspel</span>
+        </div>
+        <div class="timeline-title">Antwerp FC vs. Club Brugge</div>
+        <div class="timeline-score">1–1</div>
+        <p class="timeline-text">Een gevecht in de Bosuil. Club veert terug na een achterstand, Mechele kopt raak in de slotseconden. Mentaliteit van kampioenen.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-match">
+          <span class="timeline-date">Mei 2026</span>
+          <span class="timeline-tag tag-win">KAMPIOEN!</span>
+        </div>
+        <div class="timeline-title">Club Brugge vs. Union SG — Kampioensmatch</div>
+        <div class="timeline-score">3–0</div>
+        <p class="timeline-text">Jan Breydel explodeert. Drie doelpunten, duizenden tranen van vreugde. Club Brugge is voor de 20ste keer kampioen van België! KAMPIOENEN!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PYRO -->
+<div class="pyro-section">
+  <p class="section-label" style="text-align:center">De Feeststemming</p>
+  <h2 class="section-title" style="text-align:center">Vuur en <span>Passie</span></h2>
+  <div class="pyro-display">
+    <div class="pyro-item">🔵</div>
+    <div class="pyro-item">⚫</div>
+    <div class="pyro-item">🎆</div>
+    <div class="pyro-item">🏆</div>
+    <div class="pyro-item">🎇</div>
+    <div class="pyro-item">⭐</div>
+    <div class="pyro-item">🎇</div>
+    <div class="pyro-item">🏆</div>
+    <div class="pyro-item">🎆</div>
+    <div class="pyro-item">⚫</div>
+    <div class="pyro-item">🔵</div>
+  </div>
+</div>
+
+<!-- SUPPORTERS -->
+<section id="supporters" class="supporters-section">
+  <div class="supporters-inner">
+    <div class="section-header">
+      <p class="section-label">De Twaalfde Man</p>
+      <h2 class="section-title">Onze <span>Supporters</span></h2>
+      <p class="section-subtitle">Jullie zijn de ziel van Club Brugge. Thuis en uit, altijd luid, altijd trouw — dit kampioenschap is voor jullie!</p>
+    </div>
+
+    <div class="chant-box">
+      <p class="chant-text">
+        "Allez Allez Allez,<br>
+        <span>Club Brugge Kampioenen!</span><br>
+        Blauw-Zwart in ons hart,<br>
+        <span>Voor eeuwig en altijd!</span>"
+      </p>
+    </div>
+
+    <div class="crowd-grid">
+      <a class="crowd-member" href="#stadion" title="Jan Breydel — ons thuis">👨‍👩‍👧<p>Familie</p></a>
+      <a class="crowd-member" href="#stadion" title="Blauw-zwart in de tribunes">🧣<p>Sjaal</p></a>
+      <a class="crowd-member" href="#trofeeën" title="Onze kleuren, onze titels">🔵<p>Blauw</p></a>
+      <a class="crowd-member" href="#trofeeën" title="Onze kleuren, onze titels">⚫<p>Zwart</p></a>
+      <a class="crowd-member" href="#stadion" title="Het geluid van Jan Breydel">📯<p>Hoorn</p></a>
+      <a class="crowd-member" href="#stadion" title="Fanfare in het stadion">🎺<p>Muziek</p></a>
+      <a class="crowd-member" href="#stadion" title="Drummers in de tribune">🥁<p>Drums</p></a>
+      <a class="crowd-member" href="#trofeeën" title="Feest na de 20ste titel">🎉<p>Feest</p></a>
+      <a class="crowd-member" href="#seizoen" title="Trots op elk moment">🤩<p>Trots</p></a>
+      <a class="crowd-member" href="#trofeeën" title="Confetti na de titel">🎊<p>Confetti</p></a>
+      <a class="crowd-member" href="#seizoen" title="Seizoen in beelden">📸<p>Herinneringen</p></a>
+      <a class="crowd-member" href="#trofeeën" title="De 20ste landstitel">🏆<p>Titel</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- STADIUM -->
+<section id="stadion">
+  <div class="stadium-section">
+    <div class="section-header">
+      <p class="section-label">Onze Thuis</p>
+      <h2 class="section-title">Jan <span>Breydel</span></h2>
+      <p class="section-subtitle">Het fort van Brugge. Het stadion waar kampioenen geboren worden en legenden gemaakt worden.</p>
+    </div>
+
+    <div class="stadium-cards">
+      <a class="stadium-card" href="#supporters" title="Bekijk onze supporters">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">Jan Breydel Stadion</div>
+          <div class="stadium-detail">📍 Brugge, België · 29.062 plaatsen</div>
+        </div>
+      </a>
+      <a class="stadium-card" href="#supporters" title="Voor de twaalfde man">
+        <div class="stadium-img">🎭</div>
+        <div class="stadium-info">
+          <div class="stadium-name">Thuis van de Supporters</div>
+          <div class="stadium-detail">🔊 De luidste tribune van België</div>
+        </div>
+      </a>
+      <a class="stadium-card" href="#seizoen" title="Europese hoogtepunten">
+        <div class="stadium-img">🌟</div>
+        <div class="stadium-info">
+          <div class="stadium-name">Champions League Sfeer</div>
+          <div class="stadium-detail">🌍 Europese avonden van ongekende allure</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="padding: 60px 2rem;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header" style="text-align:center;">
+      <p class="section-label">Hoogtepunten</p>
+      <h2 class="section-title">Het <span>Seizoen</span> in Beelden</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <a class="gallery-item" href="#trofeeën" style="font-size:5rem;" title="Bekijk trofeeënmuur">🏆
+        <div class="gallery-caption">Kampioensvreugde 2026</div>
+      </a>
+      <a class="gallery-item" href="#seizoen" title="Europese nacht in Dortmund">⚽<div class="gallery-caption">Doelpunt Tzolis vs Dortmund</div></a>
+      <a class="gallery-item" href="#supporters" title="Feest in Jan Breydel">🎆<div class="gallery-caption">Kampioensfeest Jan Breydel</div></a>
+      <a class="gallery-item" href="#trofeeën" title="De 20ste landstitel">👑<div class="gallery-caption">Titeluitreiking</div></a>
+      <a class="gallery-item" href="#spelers" title="Onze helden vieren">🥂<div class="gallery-caption">Kampioensviering Kleedkamer</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- KAMPIOENEN POPUP -->
+<div class="kamp-modal" id="kamp-modal" role="dialog" aria-modal="true">
+  <div class="kamp-overlay" id="kamp-overlay"></div>
+  <div class="kamp-box">
+    <button class="kamp-close" id="kamp-close" aria-label="Sluiten">✕</button>
+
+    <div class="kamp-stars-top">★ ★ ★ ★ ★</div>
+
+    <div class="kamp-trophy-wrap">
+      <span class="kamp-trophy">🏆</span>
+    </div>
+
+    <div class="kamp-club">CLUB BRUGGE</div>
+    <div class="kamp-kampioen">KAMPIOEN!</div>
+
+    <div class="kamp-divider"></div>
+
+    <p class="kamp-slogan">
+      <span>Blauw Zwart</span> for Ever!
+    </p>
+
+    <div class="kamp-emojis">🔵⚫🎆🏆🎇⚽🎉</div>
+
+    <div class="kamp-year-badge">Jupiler Pro League · 2025–2026</div>
+  </div>
+</div>
+
+<!-- INTERVIEWS -->
+<section id="interviews">
+  <div class="interviews-section">
+    <div class="section-header">
+      <p class="section-label">Exclusief</p>
+      <h2 class="section-title">Inter<span>views</span></h2>
+      <p class="section-subtitle">Hoor het rechtstreeks van de kampioenen — spelers, staf en trainer vertellen over het historische seizoen 2025–2026.</p>
+    </div>
+
+    <div class="interviews-grid">
+
+      <!-- Featured -->
+      <a class="interview-card int-featured" href="#seizoen" title="Ivan Leko over het kampioenschap">
+        <div class="interview-thumb" style="background: linear-gradient(135deg, #8B0000 0%, #001166 60%);">
+          🎙️
+          <div class="play-btn"></div>
+          <span class="int-type-tag">Hoofdtrainer</span>
+        </div>
+        <div class="interview-info">
+          <p class="interview-tag">Ivan Leko · Hoofdtrainer</p>
+          <h3 class="interview-title">"Ik ben zo trots op deze jongens — dit team verdient elke seconde van dit feest."</h3>
+          <p class="interview-quote">Coach Leko blikt terug op een memorabel seizoen: de moeilijke momenten, de vertrouwen in zijn selectie en de emotie bij de kampioensmatch tegen Union SG.</p>
+          <div class="interview-meta">
+            <span class="interview-duration">12:10</span>
+            <span>· 22 mei 2026</span>
+            <span>· Club TV</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="interview-card" href="#spelers" title="Hans Vanaken over het aanvoerderschap">
+        <div class="interview-thumb" style="background: linear-gradient(135deg, #001a5c, #003399);">
+          🎤
+          <div class="play-btn"></div>
+          <span class="int-type-tag">Kapitein</span>
+        </div>
+        <div class="interview-info">
+          <p class="interview-tag">Hans Vanaken · Middenvelder</p>
+          <h3 class="interview-title">"Dit is voor alle supporters die ons altijd gesteund hebben."</h3>
+          <p class="interview-quote">De kapitein over zijn leiderschapsrol en wat dit kampioenschap persoonlijk voor hem betekent.</p>
+          <div class="interview-meta">
+            <span class="interview-duration">8:45</span>
+            <span>· 22 mei 2026</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="interview-card" href="#spelers" title="Gustaf Nilsson over zijn doelpunten">
+        <div class="interview-thumb" style="background: linear-gradient(135deg, #002244, #004488);">
+          ⚽
+          <div class="play-btn"></div>
+          <span class="int-type-tag">Topschutter</span>
+        </div>
+        <div class="interview-info">
+          <p class="interview-tag">Gustaf Nilsson · Spits</p>
+          <h3 class="interview-title">"Die hattrick tegen Gent — dat gevoel vergeet je nooit meer."</h3>
+          <p class="interview-quote">De Zweedse spits vertelt over zijn indrukwekkende seizoen van 15 doelpunten en zijn liefde voor Brugge.</p>
+          <div class="interview-meta">
+            <span class="interview-duration">5:20</span>
+            <span>· 20 mei 2026</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="interview-card" href="#spelers" title="Simon Mignolet over zijn clean sheets">
+        <div class="interview-thumb" style="background: linear-gradient(135deg, #001550, #002080);">
+          🧤
+          <div class="play-btn"></div>
+          <span class="int-type-tag">Doelman</span>
+        </div>
+        <div class="interview-info">
+          <p class="interview-tag">Simon Mignolet · Doelman</p>
+          <h3 class="interview-title">"Onze defensie was dit seizoen een echte muur — 14 clean sheets zegt alles."</h3>
+          <p class="interview-quote">De Belgische doelman reflecteert op een uitstekend seizoen en de Champions League-nachten die hem bij zullen blijven.</p>
+          <div class="interview-meta">
+            <span class="interview-duration">6:30</span>
+            <span>· 18 mei 2026</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="interview-card" href="#seizoen" title="Christos Tzolis over Dortmund">
+        <div class="interview-thumb" style="background: linear-gradient(135deg, #001a40, #003070);">
+          🌟
+          <div class="play-btn"></div>
+          <span class="int-type-tag">Topspeler</span>
+        </div>
+        <div class="interview-info">
+          <p class="interview-tag">Christos Tzolis · Aanvaller</p>
+          <h3 class="interview-title">"Die nacht in Dortmund — 0–2 uitwinnen in het Signal Iduna Park, ongelooflijk."</h3>
+          <p class="interview-quote">De Griekse winger blikt terug op zijn meesterlijke 18 doelpunten en de Europese avonden die Club Brugge op de kaart zetten.</p>
+          <div class="interview-meta">
+            <span class="interview-duration">7:15</span>
+            <span>· 15 mei 2026</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="interview-card" href="#spelers" title="Brandon Mechele over de kampioensmentaliteit">
+        <div class="interview-thumb" style="background: linear-gradient(135deg, #000d30, #001d60);">
+          🛡️
+          <div class="play-btn"></div>
+          <span class="int-type-tag">Verdediger</span>
+        </div>
+        <div class="interview-info">
+          <p class="interview-tag">Brandon Mechele · Verdediger</p>
+          <h3 class="interview-title">"Dat doelpunt in de slotminuut op Antwerp — pure kampioensmentaliteit."</h3>
+          <p class="interview-quote">De aanvoerder en rotsblok achteraan spreekt over de weg naar de 20ste titel en zijn toekomst bij de club.</p>
+          <div class="interview-meta">
+            <span class="interview-duration">6:50</span>
+            <span>· 12 mei 2026</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- KRANTENARTIKELS -->
+<section id="nieuws" style="background: var(--black);">
+  <div class="news-section">
+    <div class="section-header">
+      <p class="section-label">Nationale Pers</p>
+      <h2 class="section-title">Kranten<span>artikels</span></h2>
+      <p class="section-subtitle">Wat de Belgische en internationale pers schrijft over het kampioenschap van Club Brugge — de reacties, analyses en commentaren.</p>
+    </div>
+
+    <div class="news-grid">
+
+      <!-- Featured article -->
+      <a class="news-card news-featured" href="#seizoen" title="Het Nieuwsblad hoofdartikel">
+        <div class="news-img-placeholder">📰</div>
+        <div style="display:flex;flex-direction:column;flex:1;">
+          <div class="news-source-bar">
+            <span class="news-paper">Het Nieuwsblad</span>
+            <span class="news-date">22 mei 2026</span>
+          </div>
+          <div class="news-body">
+            <p class="news-category">Kampioenschap · Analyse</p>
+            <h3 class="news-headline">Club Brugge schrijft geschiedenis: voor de 20ste keer kampioen van België</h3>
+            <p class="news-snippet">
+              Na een magistraal seizoen van begin tot einde kroont Club Brugge zich voor de twintigste keer tot kampioen van België. Jan Breydel stadion ontploft bij het eindsignaal. Ivan Leko zijn tactische masterclass, de onuitputtelijke Hans Vanaken, de doelpuntenmachine Gustaf Nilsson — dit team was gewoon te sterk. Een ode aan een historisch seizoen.
+            </p>
+            <span class="news-read-more">Lees volledig artikel →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="news-card" href="#spelers" title="Het Laatste Nieuws">
+        <div class="news-source-bar">
+          <span class="news-paper">Het Laatste Nieuws</span>
+          <span class="news-date">22 mei 2026</span>
+        </div>
+        <div class="news-body">
+          <p class="news-category">Spelers · Profiel</p>
+          <h3 class="news-headline">Tzolis, de Griekse god van Jan Breydel: 18 doelpunten en een Europese legende</h3>
+          <p class="news-snippet">Christos Tzolis transformeerde dit seizoen van beloftevolle winger tot absolute ster. Zijn doelpunt in Dortmund zal lang in het geheugen blijven bij elke Brugge-fan.</p>
+          <span class="news-read-more">Lees meer →</span>
+        </div>
+      </a>
+
+      <a class="news-card" href="#spelers" title="De Standaard">
+        <div class="news-source-bar">
+          <span class="news-paper">De Standaard</span>
+          <span class="news-date">21 mei 2026</span>
+        </div>
+        <div class="news-body">
+          <p class="news-category">Tactiek · Analyse</p>
+          <h3 class="news-headline">Hoe Ivan Leko van Club Brugge een ploeg maakte die niemand kon stoppen</h3>
+          <p class="news-snippet">De tactische evolutie onder Leko is treffend: van een georganiseerde verdediging tot een vernietigend aanvalsspel. Een diepgaande analyse van de coach die Brugge terug naar de top bracht.</p>
+          <span class="news-read-more">Lees meer →</span>
+        </div>
+      </a>
+
+      <a class="news-card" href="#seizoen" title="Sporza">
+        <div class="news-source-bar">
+          <span class="news-paper">Sporza</span>
+          <span class="news-date">20 mei 2026</span>
+        </div>
+        <div class="news-body">
+          <p class="news-category">Statistieken · Seizoen</p>
+          <h3 class="news-headline">De cijfers liegen niet: Club Brugge had het meest dominante seizoen in jaren</h3>
+          <p class="news-snippet">28 overwinningen, 87 doelpunten, 14 clean sheets en een voorsprong van 12 punten op de nummer twee. Sporza zet de indrukwekkende statistieken van het kampioensseizon op een rij.</p>
+          <span class="news-read-more">Lees meer →</span>
+        </div>
+      </a>
+
+      <a class="news-card" href="#seizoen" title="Gazet van Antwerpen">
+        <div class="news-source-bar">
+          <span class="news-paper">Gazet van Antwerpen</span>
+          <span class="news-date">19 mei 2026</span>
+        </div>
+        <div class="news-body">
+          <p class="news-category">Reacties · Pro League</p>
+          <h3 class="news-headline">"Brugge was dit jaar gewoon te goed" — concurrenten buigen voor de kampioen</h3>
+          <p class="news-snippet">Coaches van Anderlecht, Union en Gent reageren op de dominantie van Club Brugge. Algemeen besluit: de kampioenstitel was verdiend en onbetwistbaar.</p>
+          <span class="news-read-more">Lees meer →</span>
+        </div>
+      </a>
+
+      <a class="news-card" href="#seizoen" title="La Dernière Heure">
+        <div class="news-source-bar">
+          <span class="news-paper">La Dernière Heure</span>
+          <span class="news-date">18 mei 2026</span>
+        </div>
+        <div class="news-body">
+          <p class="news-category">Champions League · Europa</p>
+          <h3 class="news-headline">La victoire à Dortmund: la nuit où le Club de Bruges a conquis l'Europe</h3>
+          <p class="news-snippet">Het Signal Iduna Park verstomd: Club Brugge wint met 0–2 in Dortmund en zet de Belgische club opnieuw op de Europese kaart. La DH blikt terug op een historische avond.</p>
+          <span class="news-read-more">Lire l'article →</span>
+        </div>
+      </a>
+
+      <a class="news-card" href="#spelers" title="Het Belang van Limburg">
+        <div class="news-source-bar">
+          <span class="news-paper">Het Belang van Limburg</span>
+          <span class="news-date">22 mei 2026</span>
+        </div>
+        <div class="news-body">
+          <p class="news-category">Supporters · Hulde</p>
+          <h3 class="news-headline">Heel België buigt voor Club Brugge — ook Limburg viert mee met de kampioenen</h3>
+          <p class="news-snippet">Van Hasselt tot Tongeren: Limburgse voetbalfans trokken naar Brugge om de 20ste landstitel mee te vieren. HBVL sprak met supporters onderweg en blikt terug op een seizoen om nooit te vergeten.</p>
+          <span class="news-read-more">Lees meer →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIVE STREAM -->
+<section id="livestream" class="livestream-outer">
+  <div class="livestream-inner">
+    <div class="section-header">
+      <p class="section-label">Club TV · Live</p>
+      <h2 class="section-title">Live<span>stream</span></h2>
+      <p class="section-subtitle">Volg de kampioensviering en alle Club Brugge-uitzendingen rechtstreeks via Club TV — nooit een moment missen.</p>
+    </div>
+
+    <div class="livestream-layout">
+
+      <!-- Main player -->
+      <div class="stream-player">
+        <div class="stream-screen">
+          <div class="live-badge"><span class="live-dot"></span> Live</div>
+          <div class="stream-viewers">👁 14.872 kijkers</div>
+          <div class="stream-screen-icon">🏆</div>
+          <div class="stream-screen-text">Kampioenenparade · Brugge</div>
+          <div class="stream-progress">
+            <div class="stream-progress-bar"></div>
+          </div>
+        </div>
+        <div class="stream-info-bar">
+          <div class="stream-title-text">🎉 Kampioenenparade — Brugge, 22 mei 2026</div>
+          <div class="stream-subtitle-text">Club Brugge viert de 20ste landstitel door de straten van Brugge · Club TV</div>
+          <div class="stream-controls">
+            <button class="stream-ctrl-btn">▶ Afspelen</button>
+            <button class="stream-ctrl-btn">🔊 Geluid</button>
+            <button class="stream-ctrl-btn">⛶ Volledig scherm</button>
+            <button class="stream-ctrl-btn btn-notify">🔔 Meld Mij Aan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule -->
+      <div class="stream-schedule">
+        <p class="schedule-header">📅 Programma — Club TV</p>
+
+        <div class="schedule-item is-live">
+          <span class="sched-badge is-live-tag">● Nu Live</span>
+          <div class="schedule-time">Nu · 22 mei 2026</div>
+          <div class="schedule-title">Kampioenenparade Brugge</div>
+          <div class="schedule-desc">De kampioensploeg rijdt door de binnenstad — live vanuit het hart van Brugge.</div>
+        </div>
+
+        <div class="schedule-item">
+          <span class="sched-badge is-upcoming-tag">Binnenkort</span>
+          <div class="schedule-time">Vandaag · 20:00</div>
+          <div class="schedule-title">Persconferentie Ivan Leko</div>
+          <div class="schedule-desc">De hoofdtrainer blikt terug op het kampioensseizon en beantwoordt vragen van de pers.</div>
+        </div>
+
+        <div class="schedule-item">
+          <span class="sched-badge is-upcoming-tag">Binnenkort</span>
+          <div class="schedule-time">Morgen · 14:00</div>
+          <div class="schedule-title">Huldiging Jan Breydel Stadion</div>
+          <div class="schedule-desc">Officiële titeluitreiking voor 29.000 fans in Jan Breydel — mis het niet.</div>
+        </div>
+
+        <div class="schedule-item">
+          <span class="sched-badge is-upcoming-tag">Binnenkort</span>
+          <div class="schedule-time">Morgen · 18:00</div>
+          <div class="schedule-title">Spelersinterviews · Club TV Special</div>
+          <div class="schedule-desc">Vanaken, Nilsson, Tzolis en Mignolet in een exclusief één-uur durend kampioensgesprek.</div>
+        </div>
+
+        <div class="schedule-item">
+          <span class="sched-badge is-upcoming-tag">Binnenkort</span>
+          <div class="schedule-time">Za 24 mei · 16:00</div>
+          <div class="schedule-title">Seizoensherbekijking: De Weg naar Titel 20</div>
+          <div class="schedule-desc">De hoogtepunten van het volledige seizoen — van speeldag 1 tot de kampioensmatch.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="../desktop/logo.png" class="footer-logo-icon" alt="Club Brugge">
+          Club Brugge KV
+        </div>
+        <p class="footer-tagline">
+          Opgericht in 1891 · Thuis in Brugge<br>
+          Trots op 20 landstitels, meer dan 130 jaar<br>
+          van passie, strijd en kampioenschap.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Club</h4>
+        <ul>
+          <li><a href="#">Over de Club</a></li>
+          <li><a href="#">Geschiedenis</a></li>
+          <li><a href="#">Bestuur</a></li>
+          <li><a href="#">Vrouwenploeg</a></li>
+          <li><a href="#">Jeugd</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Wedstrijden</h4>
+        <ul>
+          <li><a href="#">Kalender</a></li>
+          <li><a href="#">Tickets</a></li>
+          <li><a href="#">Uitslagen</a></li>
+          <li><a href="#">Statistieken</a></li>
+          <li><a href="#">Champions League</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Supporters</h4>
+        <ul>
+          <li><a href="#">Supportersclub</a></li>
+          <li><a href="#">Fanshop</a></li>
+          <li><a href="#">Seizoenskaart</a></li>
+          <li><a href="#">Musea</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        © 2026 Club Brugge KV · Kampioen van België · Alle rechten voorbehouden
+      </div>
+      <div class="footer-social">
+        <a class="social-btn" title="Facebook">📘</a>
+        <a class="social-btn" title="Twitter/X">🐦</a>
+        <a class="social-btn" title="Instagram">📸</a>
+        <a class="social-btn" title="YouTube">▶️</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── CONFETTI ENGINE ──
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const COLORS = [
+    '#003399', '#0044cc', '#1155ff', '#3366ff',
+    '#ffd700', '#ffe44d', '#ffec80',
+    '#ffffff', '#ccddff',
+    '#00050f', '#001166'
+  ];
+
+  const SHAPES = ['rect', 'circle', 'triangle', 'star'];
+
+  class Particle {
+    constructor(burst = false) {
+      this.reset(burst);
+    }
+
+    reset(burst = false) {
+      this.x = burst ? Math.random() * canvas.width : Math.random() * canvas.width;
+      this.y = burst ? Math.random() * canvas.height * 0.5 : -20;
+      this.size = Math.random() * 10 + 4;
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+      this.speedX = (Math.random() - 0.5) * 4;
+      this.speedY = Math.random() * 3 + 1;
+      this.gravity = 0.05;
+      this.rotation = Math.random() * Math.PI * 2;
+      this.rotSpeed = (Math.random() - 0.5) * 0.15;
+      this.opacity = 1;
+      this.life = 0;
+      this.maxLife = 200 + Math.random() * 200;
+      this.wobble = Math.random() * Math.PI * 2;
+    }
+
+    update() {
+      this.x += this.speedX + Math.sin(this.wobble) * 0.5;
+      this.y += this.speedY;
+      this.speedY += this.gravity;
+      this.rotation += this.rotSpeed;
+      this.wobble += 0.05;
+      this.life++;
+      if (this.life > this.maxLife * 0.7) {
+        this.opacity = 1 - (this.life - this.maxLife * 0.7) / (this.maxLife * 0.3);
+      }
+      return this.life < this.maxLife && this.y < canvas.height + 50;
+    }
+
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, this.opacity);
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rotation);
+      ctx.fillStyle = this.color;
+
+      if (this.shape === 'rect') {
+        ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+      } else if (this.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (this.shape === 'triangle') {
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size / 2);
+        ctx.lineTo(this.size / 2, this.size / 2);
+        ctx.lineTo(-this.size / 2, this.size / 2);
+        ctx.closePath();
+        ctx.fill();
+      } else if (this.shape === 'star') {
+        drawStar(ctx, 0, 0, 5, this.size / 2, this.size / 4);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+    let rot = (Math.PI / 2) * 3;
+    const step = Math.PI / spikes;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - outerR);
+    for (let i = 0; i < spikes; i++) {
+      ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+      rot += step;
+      ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+      rot += step;
+    }
+    ctx.lineTo(cx, cy - outerR);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  let particles = [];
+
+  // Initial burst
+  for (let i = 0; i < 180; i++) {
+    const p = new Particle(true);
+    p.speedY = (Math.random() - 0.5) * 8;
+    p.speedX = (Math.random() - 0.5) * 8;
+    p.life = -Math.floor(Math.random() * 60);
+    particles.push(p);
+  }
+
+  function spawnParticles() {
+    if (particles.length < 250) {
+      for (let i = 0; i < 3; i++) {
+        particles.push(new Particle());
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    spawnParticles();
+    particles = particles.filter(p => {
+      const alive = p.update();
+      p.draw();
+      return alive;
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  // ── CLICK BURST ──
+  document.addEventListener('click', (e) => {
+    for (let i = 0; i < 25; i++) {
+      const p = new Particle(true);
+      p.x = e.clientX;
+      p.y = e.clientY;
+      p.speedX = (Math.random() - 0.5) * 12;
+      p.speedY = (Math.random() - 0.5) * 12 - 4;
+      p.life = 0;
+      p.maxLife = 80 + Math.random() * 60;
+      particles.push(p);
+    }
+  });
+
+  // ── KAMPIOENEN POPUP ──
+  const modal      = document.getElementById('kamp-modal');
+  const closeBtn   = document.getElementById('kamp-close');
+  const overlay    = document.getElementById('kamp-overlay');
+  const openTrigger = document.getElementById('open-kamp-modal');
+
+  function openModal() {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 80);
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  openTrigger.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function burstConfetti(cx, cy, count) {
+    for (let i = 0; i < count; i++) {
+      const p = new Particle(true);
+      p.x = cx + (Math.random() - 0.5) * 80;
+      p.y = cy + (Math.random() - 0.5) * 80;
+      const angle = (Math.random() * Math.PI * 2);
+      const speed = Math.random() * 14 + 4;
+      p.speedX = Math.cos(angle) * speed;
+      p.speedY = Math.sin(angle) * speed - 6;
+      p.life = 0;
+      p.maxLife = 100 + Math.random() * 80;
+      particles.push(p);
+    }
+  }
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(
+    '.stat-card, .trophy-card, .player-card, .timeline-item, .stadium-card, .crowd-member, .interview-card, .news-card, .schedule-item, .season-block, .road-step'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // ── STAT COUNTER ANIMATION ──
+  function animateCounters() {
+    document.querySelectorAll('.stat-number').forEach(el => {
+      const target = parseFloat(el.textContent.replace(/[^0-9.]/g, ''));
+      const prefix = el.textContent.match(/^[^0-9]*/)[0];
+      const suffix = el.textContent.match(/[^0-9.]*$/)[0];
+      const isFloat = el.textContent.includes('.');
+      let start = 0;
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const value = isFloat
+          ? (start + (target - start) * ease).toFixed(3).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+          : Math.floor(start + (target - start) * ease);
+        el.textContent = prefix + value + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    });
+  }
+
+  const statsObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCounters();
+      statsObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+
+  const statsSection = document.querySelector('.stats-section');
+  if (statsSection) statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
